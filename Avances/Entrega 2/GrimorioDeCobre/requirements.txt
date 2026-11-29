@@ -1,0 +1,6 @@
+# Grimorio de Cobre · usar Python 3.12
+# (MediaPipe, que se usa en el Avance 3 para la cámara, no funciona en 3.13 ni 3.14,
+#  y pygame 2.6.1 no tiene versión para 3.14)
+pygame==2.6.1
+PyOpenGL==3.1.10
+numpy==1.26.4

@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+capturas/
+rendimiento.txt
+diagnostico.txt
+prueba_camara.txt

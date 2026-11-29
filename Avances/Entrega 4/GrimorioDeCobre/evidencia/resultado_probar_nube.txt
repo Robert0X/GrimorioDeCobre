@@ -1,0 +1,64 @@
+Grimorio de Cobre · Avance 4 · Prueba automática (python main.py --probar)
+Fecha: 24/11/2026 16:41
+Tarjeta de video: llvmpipe (LLVM 20.1.2, 256 bits)
+Resolución: 1366 x 768 · se dibujó 1 de cada 4 cuadros · pasos fijos de 1/30 s
+Tiempo de juego simulado: 281 s · tiempo real: 136 s
+El piloto automático juega con 95 % de puntería: los tiempos NO son los de una persona.
+
+Resultado: 48 de 48 revisiones pasaron
+
+OK     El juego arranca en el menú
+OK     Enter en el menú abre el tutorial
+OK     Tutorial: dos cambios de carril pasan al paso 2  (cambios = 2)
+OK     Tutorial: sale un guerrero de práctica
+OK     Tutorial: el fuego (tecla 1) rompe al guerrero y pasa al paso 3  (rotos = 1)
+OK     Tutorial: si un guerrero llega no se pierde vida  (vidas = 5)
+OK     Enter en el tutorial empieza la partida (portada del nivel 1)
+OK     Enter en la portada empieza a jugar
+OK     Nivel 1: el rayo está bloqueado (todavía no se aprende)
+OK     Repetir el fuego antes de tiempo se rechaza (tiempo de espera)
+OK     Nivel 1 (piloto automático): termina en «superado»  (Nivel 1: superado en  33.1 s de juego · vidas 5/5 · puntos 3000 · rotos 8 · mejor combo x5)
+OK     Al pasar al nivel 2 se regala una vida (máximo 5)  (5 -> 5)
+OK     Nivel 2: hechizos disponibles = 2
+OK     Nivel 2 (piloto automático): termina en «superado»  (Nivel 2: superado en  39.5 s de juego · vidas 5/5 · puntos 7600 · rotos 12 · mejor combo x5)
+OK     Al pasar al nivel 3 se regala una vida (máximo 5)  (5 -> 5)
+OK     Nivel 3: hechizos disponibles = 3
+OK     Nivel 3: se activa la iluminación de noche
+OK     Nivel 3: la bola de fuego enciende su luz puntual (GL_LIGHT3)
+OK     Hechizo equivocado: no rompe, empuja y quita el combo
+OK     Nivel 3 (piloto automático): termina en «superado»  (Nivel 3: superado en  40.3 s de juego · vidas 5/5 · puntos 12600 · rotos 14 · mejor combo x5)
+OK     Al pasar al nivel 4 se regala una vida (máximo 5)  (5 -> 5)
+OK     Nivel 4: hechizos disponibles = 4
+OK     Nivel 4: de día otra vez
+OK     Nivel 4: el gigante sale del portal
+OK     Gigante: la runa equivocada no cuenta
+OK     Gigante: fuego rompe la 1.ª runa
+OK     Gigante: otra bola de fuego o el escudo no reinician las runas
+OK     Gigante: un hechizo fuera de orden (onda antes que rayo) reinicia las runas
+OK     Gigante: con una sola runa se enfurece (camina más rápido)
+OK     Gigante: si llega a la línea quita 2 vidas, vuelve al portal, a su paso normal y con las runas completas  (vidas 5 -> 3)
+OK     Nivel 4 (piloto automático): termina en «victoria»  (Nivel 4: victoria en  74.2 s de juego · vidas 3/5 · puntos 23800 · rotos 13 · mejor combo x5)
+OK     La victoria actualiza el récord  (récord = 23800)
+OK     Enter en la victoria regresa al menú
+OK     Saltar el tutorial con Enter y empezar el nivel 1
+OK     P pausa la partida (el tiempo no avanza)
+OK     Sin defenderse se pierden las 5 vidas (derrota)  (Sin defenderse: derrota en  57.9 s de juego)
+OK     Enter en la derrota reintenta el nivel con 5 vidas
+OK     R reinicia el nivel (vuelve a la portada)
+OK     Esc regresa al menú
+OK     Calibración: el umbral del dedo medio queda entre el índice y la V  (umbral = 1.15)
+OK     Calibración: se guarda en calibracion.json y se usa
+OK     Mano: la palma abierta en el menú abre el tutorial
+OK     Mano: sostener la palma no salta pantallas
+OK     Mano: al final del tutorial, cerrar y abrir la palma empieza el nivel 1
+OK     Mano: cerrar y abrir la palma pasa la portada
+OK     Mano: moverla a la franja derecha cambia al carril derecho
+OK     Mano: si el fuego seguía en espera, el gesto se reintenta en el siguiente cuadro
+OK     Esc en el menú sale del juego
+
+Duración de cada nivel:
+  Nivel 1: superado en  33.1 s de juego · vidas 5/5 · puntos 3000 · rotos 8 · mejor combo x5
+  Nivel 2: superado en  39.5 s de juego · vidas 5/5 · puntos 7600 · rotos 12 · mejor combo x5
+  Nivel 3: superado en  40.3 s de juego · vidas 5/5 · puntos 12600 · rotos 14 · mejor combo x5
+  Nivel 4: victoria en  74.2 s de juego · vidas 3/5 · puntos 23800 · rotos 13 · mejor combo x5
+  Sin defenderse: derrota en  57.9 s de juego

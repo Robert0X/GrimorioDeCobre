@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+/capturas/
+rendimiento.txt
+diagnostico.txt
+prueba_camara.txt
+calibracion.json
+record.txt
+pruebas/resultado_probar.txt
+docs/*.aux
+docs/*.log
+docs/*.toc
+docs/*.out

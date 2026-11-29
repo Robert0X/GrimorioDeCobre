@@ -1,0 +1,414 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[spanish, es-tabla]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+\definecolor{azulitm}{RGB}{0,70,127}
+\lstset{backgroundcolor=\color{backcolour}, basicstyle=\ttfamily\small, breaklines=true, frame=single, numbers=left, numberstyle=\tiny\color{codegray}, showstringspaces=false, keywordstyle=\color{azulitm}\bfseries, commentstyle=\color{codegray}\itshape, language=Python}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small TecNM -- Instituto Tecnológico de Morelia}
+\fancyhead[R]{\small Graficación}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{15pt}
+\titleformat{\section}{\large\bfseries\color{azulitm}}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{6pt}{4pt}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{3em}
+\hypersetup{colorlinks=true, linkcolor=azulitm, urlcolor=azulitm, citecolor=azulitm}
+\graphicspath{{../evidencia/capturas/}}
+% Lo que falta medir en la laptop sale en rojo para no olvidarlo antes de entregar
+\newcommand{\pendiente}[1]{\textcolor{red}{\textbf{[Pendiente: #1]}}}
+\newcommand{\captura}[3]{\begin{figure}[H]\centering\includegraphics[width=#3\textwidth]{#1}\caption{#2}\end{figure}}
+\newcommand{\dos}[4]{\begin{figure}[H]\centering
+  \begin{minipage}{0.49\textwidth}\centering\includegraphics[width=\textwidth]{#1}\\\small #2\end{minipage}\hfill
+  \begin{minipage}{0.49\textwidth}\centering\includegraphics[width=\textwidth]{#3}\\\small #4\end{minipage}\end{figure}}
+\begin{document}
+\begin{titlepage}
+    \centering
+    \IfFileExists{logo_itm.png}{\includegraphics[width=4cm]{logo_itm.png}\\[0.5cm]}{}
+    \textbf{\huge Instituto Tecnológico de Morelia}\\[0.3cm]
+    \textbf{\Large Departamento de Sistemas y Computación}\\[1.8cm]
+    \textbf{\huge Proyecto Final}\\[0.4cm]
+    \textbf{\LARGE Grimorio de Cobre: La defensa de Taximaroa}\\[0.3cm]
+    \textsf{\large Documentación del proyecto}\\[1.5cm]
+    \textsf{\Large Materia: Graficación}\\[0.5cm]
+    \textsf{\Large Docente: M.C. Jonathan Zavala Díaz}\\[0.5cm]
+    \textsf{\large
+    \begin{tabular}{lc}
+    \textbf{Integrante} & \textbf{Número de control} \\[0.15cm]
+    José Roberto García Correa & 23121108 \\[0.15cm]
+    Alvaro Jesus Cortes Valencia & 23121050 \\[0.15cm]
+    Irving Alejandro Rodríguez Diaz & 25120251 \\[0.15cm]
+    \end{tabular}}\\[0.5cm]
+    \textsf{\large Carrera: Ingeniería en Sistemas Computacionales \quad--\quad Grupo: B}\\[2cm]
+    \vfill
+    \textsf{\large Morelia, Michoacán --- 3 de diciembre de 2026}
+\end{titlepage}
+\newpage
+\tableofcontents
+\newpage
+
+% ======================================================================
+\section{Introducción}
+
+\textbf{Grimorio de Cobre: La defensa de Taximaroa} es un juego 3D de defensa por carriles. Lo hicimos en
+\textbf{Python con OpenGL clásico} (PyOpenGL) y sin ningún motor de juegos. Así cada técnica de
+graficación del curso queda a la vista en el código: modelado, transformaciones, cámaras, proyecciones,
+iluminación, texturas, niebla y transparencias.
+
+Se juega de dos formas: con el \textbf{teclado} o con la \textbf{mano frente a la cámara web}. La mano se
+detecta con MediaPipe: moverla a la izquierda, al centro o a la derecha cambia de carril, y cada gesto
+lanza un hechizo.
+
+\textbf{Objetivo del jugador:} defender el paso de Taximaroa. Hay que romper a los enemigos de obsidiana
+antes de que crucen la línea de defensa, eligiendo el hechizo correcto para cada uno. En el último nivel
+hay que vencer al gigante de obsidiana.
+
+\textbf{Objetivo del proyecto:} aplicar en un juego completo y jugable las técnicas de graficación de la
+materia, y que funcione en la laptop donde lo presentamos (Intel Core i3-1005G1 con gráficos Intel UHD y
+pantalla de 1366$\times$768).
+
+\captura{01_menu.jpg}{Menú del juego.}{0.85}
+
+% ======================================================================
+\section{Historia y relación con Michoacán}
+
+La historia está basada en un hecho real. Hacia 1478, el ejército mexica de Axayácatl entró a Michoacán
+y los purépechas lo derrotaron en Taximaroa, que hoy es Ciudad Hidalgo. En el juego, esa guerra despierta
+a unos \textbf{guerreros de obsidiana} que salen de los cerros. No pertenecen a ningún bando: así ningún
+pueblo real queda como villano.
+
+El protagonista es un \textbf{aprendiz de forjador de cobre}. A los guardianes les dan un grimorio y a él
+no, así que forjó el suyo. Elementos de Michoacán en el juego:
+
+\begin{itemize}[nosep]
+  \item \textbf{Cobre:} los purépechas trabajaban el cobre, y esa tradición sigue viva en Santa Clara del
+        Cobre. El grimorio, el escudo, los brazales y las antorchas son de cobre martillado.
+  \item \textbf{Tzintzuntzan}, \emph{lugar de colibríes}: el colibrí va en la portada del grimorio y en
+        los pilares del camino.
+  \item \textbf{Curicaueri}, dios purépecha del fuego: de él viene el fuego de los hechizos y de las
+        antorchas.
+  \item \textbf{Cantera rosa y bosque de pino}, como en la sierra: el camino es de cantera y está
+        rodeado de pinos.
+\end{itemize}
+
+% ======================================================================
+\section{Cómo se juega}
+
+\subsection{Controles}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{P{3.2cm}P{6.2cm}P{4.6cm}}
+\toprule
+\textbf{Teclado} & \textbf{Mano (frente a la cámara)} & \textbf{Acción} \\
+\midrule
+$\leftarrow$ $\rightarrow$ o A D & Mover la mano a la izquierda, centro o derecha & Cambiar de carril \\
+1 & Índice arriba & Fuego \\
+2 & Puño & Escudo de cobre \\
+3 & V (índice y medio) & Rayo \\
+4 & Palma abierta & Onda \\
+Enter / Espacio & Palma abierta & Aceptar en menús y pantallas \\
+K (en el menú) & --- & Calibrar los gestos \\
+P / R / Esc & --- & Pausa / reiniciar el nivel / menú \\
+C & --- & Cámara: juego, libre o vitrina \\
+O, N, T, M, L & --- & Ortogonal, niebla, texturas, malla, luces \\
+H / F12 & --- & Ayuda / captura de pantalla \\
+\bottomrule
+\end{tabular}
+\caption{Controles con teclado y con la mano.}
+\end{table}
+
+\subsection{Hechizos y enemigos}
+
+La regla central es \textbf{elegir el hechizo correcto}. Con el hechizo correcto, el enemigo se rompe en
+pedazos. Con uno equivocado, solo retrocede y el combo vuelve a x1.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lll}
+\toprule
+\textbf{Enemigo} & \textbf{Lo vence} & \textbf{Tecla / gesto} \\
+\midrule
+Guerrero & Fuego (bola que viaja por el carril) & 1 / índice \\
+Flecha & Escudo de cobre & 2 / puño \\
+Portaescudo & Rayo (cae sobre el más cercano del carril) & 3 / V \\
+Enjambre de esquirlas & Onda (anillo que crece) & 4 / palma \\
+Gigante (jefe) & Sus 3 runas en orden: fuego, rayo y onda & --- \\
+\bottomrule
+\end{tabular}
+\caption{Cada enemigo se vence con un hechizo distinto.}
+\end{table}
+
+\subsection{Niveles y reglas}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{clllP{3.4cm}}
+\toprule
+\textbf{Nivel} & \textbf{Nombre} & \textbf{Hechizo nuevo} & \textbf{Enemigos} & \textbf{Para ganar} \\
+\midrule
+1 & El paso & Fuego & guerreros & romper 8 \\
+2 & Lluvia de obsidiana & Escudo & + flechas & romper 12 \\
+3 & La noche & Rayo & + portaescudos & romper 14 (de noche) \\
+4 & El gigante & Onda & todos + el gigante & vencer al gigante \\
+\bottomrule
+\end{tabular}
+\caption{Cada nivel enseña un hechizo nuevo.}
+\end{table}
+
+\begin{itemize}[nosep]
+  \item \textbf{Vidas:} empiezas con 5 y la barra muestra cuántas quedan (``3 / 5''). Un enemigo que cruza
+        la línea de defensa quita 1; el gigante quita 2. Al pasar de nivel recuperas 1, hasta 5.
+  \item \textbf{Puntos y combo:} romper un enemigo da $100 \times$ combo. El combo sube con cada acierto
+        seguido, hasta x5. Vuelve a x1 con un hechizo equivocado o si alguien cruza la línea.
+  \item \textbf{El gigante:} hay que romper sus runas en orden. La que sigue late en su pecho y en la
+        interfaz. Un hechizo fuera de orden reinicia las runas. Con la última runa se enfurece y camina
+        2.2 veces más rápido.
+  \item \textbf{Pantallas:} menú con récord, tutorial que no quita vidas, una portada antes de cada nivel
+        (``página nueva del grimorio''), pausa, nivel superado, derrota (reintentar el nivel) y victoria.
+\end{itemize}
+
+\dos{05_nivel1_vida_y_avance.jpg}{Nivel 1: vida, avance y puntos.}{16_gigante_runas.jpg}{Nivel 4: las runas del gigante en orden.}
+
+% ======================================================================
+\section{Técnicas de graficación}
+
+Todas las imágenes de esta sección son capturas del juego. El programa las toma solo
+(\texttt{generar\_capturas.bat}) con una simulación de pasos fijos, así que siempre salen iguales.
+
+\subsection{Modelado y listas de visualización}
+
+No cargamos modelos de otros programas: todo está hecho con código. La clase \texttt{Malla}
+(\texttt{juego/geometria.py}) guarda triángulos con posición, normal, coordenadas de textura y color.
+Con ella armamos primitivas \emph{low-poly}: prismas, bipirámides, cristales, rocas, cajas y cúpulas.
+
+Cada modelo se compila una sola vez en una \textbf{lista de visualización} (\texttt{glNewList}) y luego se
+dibuja con \texttt{glCallList}. Es la optimización más importante, porque en Python cada llamada a OpenGL
+cuesta. Con la tecla \textbf{M} se ven los polígonos (\texttt{glPolygonMode(GL\_LINE)}).
+
+\dos{24_tecnica_normal.jpg}{Normal.}{25_tecnica_malla.jpg}{Con la tecla M: la malla de polígonos.}
+
+\subsection{Transformaciones y modelos jerárquicos}
+
+\begin{itemize}[nosep]
+  \item \textbf{Traslación} (\texttt{glTranslatef}): el aprendiz cambia de carril, los enemigos avanzan y
+        los hechizos viajan.
+  \item \textbf{Rotación} (\texttt{glRotatef}): el aprendiz se inclina, las piernas caminan y los pedazos
+        giran al caer.
+  \item \textbf{Escalamiento} (\texttt{glScalef}): el escudo aparece con rebote, la onda crece hasta
+        16 m, los enemigos salen del portal creciendo y el gigante es el guerrero escalado 2.4 veces.
+  \item \textbf{Jerarquías} (\texttt{glPushMatrix}/\texttt{glPopMatrix}): el brazo del aprendiz va
+        cuerpo $\rightarrow$ hombro $\rightarrow$ codo $\rightarrow$ mano $\rightarrow$ grimorio; las piernas
+        de los guerreros van cadera $\rightarrow$ pierna.
+\end{itemize}
+
+Las animaciones usan curvas en lugar de saltos: suavizado exponencial al cambiar de carril, rebote al
+aparecer y una curva suave cuando los enemigos se hunden al huir.
+
+\dos{30_vitrina_aprendiz.jpg}{El aprendiz (modelo jerárquico).}{33_vitrina_gigante.jpg}{El gigante: el guerrero escalado 2.4 veces.}
+
+\subsection{Cámaras y proyecciones}
+
+Hay tres cámaras, todas con \texttt{gluLookAt}:
+\begin{itemize}[nosep]
+  \item \textbf{Cámara de juego:} sigue al aprendiz y tiembla con los golpes.
+  \item \textbf{Cámara libre:} se mueve con el mouse, las flechas y la rueda.
+  \item \textbf{Vitrina:} gira alrededor de cada modelo.
+\end{itemize}
+La tecla \textbf{O} cambia de \texttt{gluPerspective} (60° vertical) a \texttt{glOrtho}. La interfaz se
+dibuja encima con otra proyección ortogonal, en píxeles.
+
+\dos{28_tecnica_ortogonal.jpg}{Proyección ortogonal (tecla O).}{29_camara_libre_vista_general.jpg}{Cámara libre.}
+
+\subsection{Iluminación, materiales y la noche}
+
+Usamos el modelo de luz de OpenGL (ambiente, difusa y especular) con sombreado de Gouraud:
+\begin{itemize}[nosep]
+  \item \texttt{GL\_LIGHT0}: la luna, una luz direccional ($w=0$).
+  \item \texttt{GL\_LIGHT1}: un relleno cálido.
+  \item Luz ambiente global.
+\end{itemize}
+La obsidiana y el cobre tienen brillo especular (\texttt{GL\_SHININESS}), y con
+\texttt{GL\_COLOR\_MATERIAL} el color de cada vértice es el material.
+
+En el \textbf{nivel 3 (la noche)} bajamos la luna, el relleno y la luz ambiente, y la niebla se vuelve más
+oscura. Además prendemos hasta \textbf{4 luces puntuales} (\texttt{GL\_LIGHT2} a \texttt{GL\_LIGHT5},
+con $w=1$) que siguen a la llama de la mano y a cada hechizo. Tienen atenuación cuadrática:
+\[ I = \frac{I_0}{1 + 0.07\,d^2} \]
+Así alumbran lo que tienen cerca y se apagan con la distancia $d$. Se colocan en cada cuadro después de
+la cámara, para que queden fijas en el mundo. La tecla \textbf{L} las apaga para comparar.
+
+\dos{35_noche_con_luces.jpg}{Noche con las luces de los hechizos.}{36_noche_sin_luces.jpg}{La misma escena sin ellas (tecla L).}
+
+\subsection{Texturas procedurales}
+
+Las 7 texturas (cantera, tierra, obsidiana, cobre, manta, corteza y pino) se calculan con numpy usando
+ruido fractal: no se carga ninguna imagen. Usamos mipmaps (\texttt{gluBuild2DMipmaps}), filtro trilineal y
+filtro anisotrópico si la tarjeta lo tiene. La tecla \textbf{T} las apaga.
+
+\subsection{Niebla y perspectiva atmosférica}
+
+La niebla es exponencial cuadrática (\texttt{GL\_EXP2}) y tiene el color del horizonte. Lo lejano se
+funde con el cielo y da profundidad. La tecla \textbf{N} la apaga.
+
+\dos{26_tecnica_sin_texturas.jpg}{Sin texturas (tecla T).}{27_tecnica_sin_niebla.jpg}{Sin niebla (tecla N): el portal se ve más nítido.}
+
+\subsection{Transparencias, efectos y partículas}
+
+\begin{itemize}[nosep]
+  \item \textbf{Mezcla aditiva} (\texttt{glBlendFunc(GL\_SRC\_ALPHA, GL\_ONE)}) para las llamas, los
+        halos y las manchas de luz en el piso. Los halos son \emph{billboards}: cuadros que siempre miran
+        a la cámara.
+  \item \texttt{glPolygonOffset} evita que las manchas parpadeen con el piso (\emph{z-fighting}).
+  \item \textbf{Pedazos de obsidiana:} cada uno tiene velocidad, gravedad, rebote y giro. Un enemigo
+        suelta de 9 a 14 y el gigante 40.
+  \item \textbf{Z-buffer} (\texttt{GL\_DEPTH\_TEST}) y \textbf{MSAA} opcional. En la laptop se juega sin
+        MSAA porque con él no llegaba a 60 cuadros por segundo.
+\end{itemize}
+
+\captura{19_gigante_cae.jpg}{El gigante se rompe en 40 pedazos.}{0.75}
+
+% ======================================================================
+\section{Control con la mano}
+
+\begin{enumerate}[nosep]
+  \item La cámara corre en un \textbf{proceso aparte} (\texttt{multiprocessing}). Así MediaPipe no le
+        quita tiempo al dibujo.
+  \item OpenCV lee la imagen a 320$\times$240 y MediaPipe Hands encuentra los 21 puntos de la mano.
+  \item El proceso manda los puntos y una vista chica de la cámara al juego por una cola.
+  \item \textbf{Gesto:} un dedo está estirado si la distancia de la muñeca a la punta es más de 1.12 veces
+        la distancia de la muñeca al nudillo. Con eso salen índice, puño, V y palma.
+  \item \textbf{Carril:} se usa el centro de la palma. Solo cuenta la parte central de la imagen
+        (del 15\,\% al 85\,\%), dividida en tres franjas con un margen para que no tiemble entre dos.
+  \item \textbf{Estabilizador:} el gesto debe durar 4 cuadros seguidos para lanzar el hechizo. Si se
+        sostiene, se repite cada 0.4\,s, y si el hechizo seguía recargando, se reintenta en el siguiente
+        cuadro.
+  \item \textbf{Calibración (tecla K):} el índice y la V se confundían porque el dedo medio queda a medio
+        doblar. La calibración mide el dedo medio del jugador en los dos gestos y pone el límite a la
+        mitad. Cerca del límite hay una zona dudosa donde no se lanza nada.
+\end{enumerate}
+
+% ======================================================================
+\section{Organización del código}
+
+Son unas 5\,500 líneas de Python, todo en español.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{P{5.4cm}P{9.6cm}}
+\toprule
+\textbf{Archivo} & \textbf{Qué hace} \\
+\midrule
+\texttt{main.py} & Ventana, ciclo principal, fases del juego, controles, interfaz, noche, mediciones y pruebas \\
+\texttt{juego/partida.py} & Enemigos, hechizos, choques, vidas, puntos, niveles, gigante y piloto automático \\
+\texttt{juego/niveles.py} & Los 4 niveles \\
+\texttt{juego/escenario.py} & Cielo, cerros, camino, pinos, portal y antorchas \\
+\texttt{juego/personaje.py} & El aprendiz jerárquico y sus poses \\
+\texttt{juego/enemigos.py} & Modelos de obsidiana y las runas del gigante \\
+\texttt{juego/geometria.py} & Mallas, primitivas y listas de visualización \\
+\texttt{juego/texturas.py} & Texturas procedurales \\
+\texttt{juego/efectos.py} & Llamas, halos y manchas de luz \\
+\texttt{juego/camaras.py} & Cámaras de juego, libre y vitrina \\
+\texttt{juego/camara\_mano.py} y \texttt{juego/gestos.py} & Cámara web, MediaPipe, gestos y calibración \\
+\texttt{juego/hud.py} & Texto e interfaz 2D \\
+\bottomrule
+\end{tabular}
+\caption{Archivos principales.}
+\end{table}
+
+% ======================================================================
+\section{Instalación y ejecución}
+
+\begin{enumerate}[nosep]
+  \item Instalar \textbf{Python 3.12} (MediaPipe 0.10.21 no funciona en 3.13 ni en 3.14).
+  \item Doble clic en \texttt{instalar.bat}: crea el entorno \texttt{.venv} e instala las versiones
+        exactas de \texttt{requirements.txt} (pygame 2.6.1, PyOpenGL 3.1.10, numpy 1.26.4,
+        MediaPipe 0.10.21 y opencv-contrib-python 4.11.0.86).
+  \item Doble clic en \texttt{jugar\_pantalla\_completa.bat} para jugar. Los demás:
+  \begin{itemize}[nosep]
+    \item \texttt{jugar\_sin\_camara.bat}: solo con el teclado.
+    \item \texttt{modo\_demo.bat}: el juego se juega solo.
+    \item \texttt{jugar\_noche.bat} y \texttt{jugar\_gigante.bat}: empiezan directo en el nivel 3 o en el 4
+          (para presentar).
+    \item \texttt{prueba\_completa.bat}: recorre todo el juego y revisa las reglas.
+    \item \texttt{medir\_fps.bat} y \texttt{diagnostico.bat}: rendimiento y revisión de la computadora.
+  \end{itemize}
+\end{enumerate}
+
+% ======================================================================
+\section{Pruebas realizadas}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{P{4.2cm}P{4.3cm}P{5.5cm}}
+\toprule
+\textbf{Prueba} & \textbf{Dónde} & \textbf{Resultado} \\
+\midrule
+Prueba completa automática (\texttt{prueba\_completa.bat}) & Computadora sin tarjeta de video (24 nov) & 50 de 50 revisiones bien: menú, tutorial, los 4 niveles, victoria, derrota, pausa, luces, calibración y mano simulada \\
+Gestos sin cámara (\texttt{probar\_gestos.bat}) & La misma & 5 de 5 bien \\
+FPS sin MSAA, versión del Avance 3 & Laptop (17 nov) & $\approx$90 en promedio; 53--63 en el 1\,\% más lento \\
+FPS con MSAA 4x, versión del Avance 3 & Laptop (17 nov) & 62 en promedio; 42.5 en el 1\,\% más lento (no cumple) \\
+Mano con cámara real, versión del Avance 3 & Laptop (17 nov) & Cámara a 15 cuadros/s, MediaPipe 7.4\,ms por cuadro, mano vista en el 80\,\% de los cuadros, salieron los 4 hechizos \\
+FPS del nivel 3 (noche) & Laptop & \pendiente{medir\_fps.bat} \\
+Prueba completa y gestos sin cámara & Laptop (28 nov) & 50 de 50 revisiones bien; gestos simulados 5 de 5 \\
+Calibración y gestos con la mano & Laptop & \pendiente{tecla K y jugar con la mano} \\
+\bottomrule
+\end{tabular}
+\caption{Pruebas. La lista completa, con los errores encontrados y corregidos, está en \texttt{docs/pruebas.md}.}
+\end{table}
+
+Con la prueba automática encontramos y corregimos varios errores. El más importante: una segunda bola de fuego
+que ya venía en camino reiniciaba las runas del gigante.
+
+% ======================================================================
+\section{Conclusiones}
+
+El juego cumple con lo que pide el proyecto. Se juega de principio a fin con objetivos, enemigos,
+colisiones, vidas, puntos, niveles, un jefe e interfaz, y usa las técnicas de graficación del curso:
+modelado, transformaciones jerárquicas, cámaras, proyecciones, iluminación con luces direccionales y
+puntuales, materiales, texturas, niebla, transparencias y partículas.
+
+Lo que más aprendimos:
+\begin{itemize}[nosep]
+  \item En Python, el rendimiento depende de hacer pocas llamadas a OpenGL por cuadro. Por eso usamos
+        listas de visualización.
+  \item El control con la mano necesita calibrarse con la mano de cada persona y con buena luz.
+\end{itemize}
+
+\textbf{Limitaciones:}
+\begin{itemize}[nosep]
+  \item Los gestos dependen de la luz y de lo que haya detrás del jugador.
+  \item La dificultad la ajustamos con un piloto automático. Todavía hay que confirmarla jugando.
+\end{itemize}
+
+% ======================================================================
+\section*{Referencias}
+\addcontentsline{toc}{section}{Referencias}
+\begin{itemize}[nosep]
+  \item Shreiner, D. y otros. \emph{OpenGL Programming Guide} (el ``libro rojo'').
+  \item PyOpenGL: \url{https://pyopengl.sourceforge.net/}
+  \item pygame: \url{https://www.pygame.org/docs/}
+  \item MediaPipe (Google): \url{https://github.com/google-ai-edge/mediapipe}
+  \item OpenCV: \url{https://opencv.org/}
+  \item Código del proyecto: \url{https://github.com/Robert0X/GrimorioDeCobre}
+\end{itemize}
+
+\end{document}
